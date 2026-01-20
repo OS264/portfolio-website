@@ -1,4 +1,4 @@
-import { ChevronDown, Download, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const socialLinks = [
@@ -13,12 +13,6 @@ const socialLinks = [
     href: "https://www.linkedin.com/in/omar-s-070690284", 
     label: "LinkedIn",
     color: "hover:bg-blue-600"
-  },
-  { 
-    icon: Mail, 
-    href: "mailto:shaikhomar264@gmail.com", 
-    label: "Email",
-    color: "hover:bg-red-600"
   },
 ];
 
@@ -37,10 +31,6 @@ const Hero = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  const handleDownloadResume = () => {
-    window.open("PASTE_YOUR_RESUME_LINK_HERE", "_blank");
-  };
-
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -49,7 +39,6 @@ const Hero = () => {
     <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Large gradient orbs */}
         <div 
           className="absolute top-1/4 -left-48 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-pulse"
           style={{
@@ -66,10 +55,8 @@ const Hero = () => {
           }}
         ></div>
         
-        {/* Grid pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
         
-        {/* Floating particles */}
         <div className="absolute top-1/3 left-1/4 w-2 h-2 bg-violet-400/30 rounded-full animate-float"></div>
         <div className="absolute top-2/3 right-1/3 w-3 h-3 bg-fuchsia-400/30 rounded-full animate-float" style={{ animationDelay: '2s' }}></div>
         <div className="absolute top-1/2 left-2/3 w-2 h-2 bg-pink-400/30 rounded-full animate-float" style={{ animationDelay: '4s' }}></div>
@@ -98,8 +85,8 @@ const Hero = () => {
           <span className="text-pink-400 font-semibold"> exploring cutting-edge AI</span> technologies.
         </p>
 
-        {/* Social Links */}
-        <div className="flex items-center justify-center gap-4 mb-10 opacity-0 animate-fadeIn" style={{ animationDelay: '0.6s' }}>
+        {/* Social Links - Adjusted spacing for two icons */}
+        <div className="flex items-center justify-center gap-6 mb-10 opacity-0 animate-fadeIn" style={{ animationDelay: '0.6s' }}>
           {socialLinks.map((social) => (
             <a
               key={social.label}
@@ -114,25 +101,18 @@ const Hero = () => {
           ))}
         </div>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-fadeIn" style={{ animationDelay: '0.8s' }}>
-          <button
-            onClick={handleDownloadResume}
-            className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-violet-500/50 flex items-center gap-3 group"
-          >
-            <Download className="w-5 h-5 group-hover:animate-bounce" />
-            Download Resume
-          </button>
+        {/* CTA Button */}
+        <div className="flex items-center justify-center opacity-0 animate-fadeIn" style={{ animationDelay: '0.8s' }}>
           <button
             onClick={scrollToProjects}
-            className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 hover:bg-slate-700/50 hover:border-slate-600 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 hover:scale-105 flex items-center gap-3 group"
+            className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 hover:bg-slate-700/50 hover:border-slate-600 text-white font-semibold py-4 px-12 rounded-xl transition-all duration-300 hover:scale-105 flex items-center gap-3 group"
           >
             View Projects
             <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
           </button>
         </div>
 
-        {/* Stats or Quick Info */}
+        {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mt-16 opacity-0 animate-fadeIn" style={{ animationDelay: '1s' }}>
           <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl p-6 hover:border-violet-500/50 transition-all duration-300 group">
             <div className="text-3xl font-bold bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent mb-2">4+</div>
@@ -165,39 +145,23 @@ const Hero = () => {
           from { opacity: 0; transform: translateY(20px); }
           to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes gradient {
           0%, 100% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
         }
-
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-20px); }
         }
-
         @keyframes scroll {
           0% { transform: translateY(0); opacity: 0; }
           50% { opacity: 1; }
           100% { transform: translateY(16px); opacity: 0; }
         }
-
-        .animate-fadeIn {
-          animation: fadeIn 0.8s ease-out forwards;
-        }
-
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: gradient 3s ease infinite;
-        }
-
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-
-        .animate-scroll {
-          animation: scroll 2s ease-in-out infinite;
-        }
+        .animate-fadeIn { animation: fadeIn 0.8s ease-out forwards; }
+        .animate-gradient { background-size: 200% 200%; animation: gradient 3s ease infinite; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-scroll { animation: scroll 2s ease-in-out infinite; }
       `}</style>
     </section>
   );

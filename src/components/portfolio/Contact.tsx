@@ -1,4 +1,4 @@
-import { CheckCircle, Download, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowRight, Briefcase, CheckCircle, Github, Linkedin, Mail } from 'lucide-react';
 import { useState } from 'react';
 
 const socialLinks = [
@@ -6,258 +6,186 @@ const socialLinks = [
     icon: Github, 
     href: "https://github.com/OS264", 
     label: "GitHub",
-    color: "hover:bg-slate-700"
+    color: "from-slate-800 to-slate-900 shadow-slate-950/50"
   },
   { 
     icon: Linkedin, 
     href: "https://www.linkedin.com/in/omar-s-070690284", 
     label: "LinkedIn",
-    color: "hover:bg-blue-600"
+    color: "from-blue-600 to-indigo-700 shadow-blue-900/50"
   },
   { 
     icon: Mail, 
     href: "mailto:shaikhomar264@gmail.com", 
     label: "Email",
-    color: "hover:bg-red-600"
+    color: "from-fuchsia-600 to-purple-700 shadow-fuchsia-900/50"
   },
 ];
 
-const contactInfo = [
-  { icon: Mail, text: "shaikhomar264@gmail.com", href: "mailto:shaikhomar264@gmail.com" },
-  
-  { icon: MapPin, text: "Pune, India", href: "#" },
-];
-
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [status, setStatus] = useState("");
 
-  const handleSubmit = async () => {
-    if (!formData.name || !formData.email || !formData.message) {
-      alert('Please fill in all fields');
-      return;
-    }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
     
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setFormData({ name: "", email: "", message: "" });
-      setIsSubmitted(false);
-    }, 3000);
-  };
+    setStatus("sending");
 
-  const handleDownloadResume = () => {
-    // Add your resume download logic here
-    // You can link to a Google Drive, Dropbox, or local file
-    window.open("PASTE_YOUR_RESUME_LINK_HERE", "_blank");
+    // REPLACE 'YOUR_FORMSPREE_ID' with the ID from your Formspree dashboard
+    fetch("https://formspree.io/f/YOUR_FORMSPREE_ID", {
+      method: "POST",
+      body: data,
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(response => {
+      if (response.ok) {
+        setStatus("success");
+        form.reset();
+      } else {
+        setStatus("error");
+      }
+    }).catch(error => {
+      setStatus("error");
+    });
   };
 
   return (
-    <section id="contact" className="min-h-screen py-20 px-6 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden">
-      {/* Animated background */}
+    <section id="contact" className="min-h-screen py-24 px-6 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden flex flex-col justify-center">
+      {/* Background Ambience */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/3 -left-64 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/3 -right-64 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
-        
-        {/* Grid pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-violet-600/10 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
+      <div className="max-w-4xl mx-auto w-full relative z-10">
+        {/* Header Section */}
         <div className="text-center mb-16 opacity-0 animate-fadeIn">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-purple-500/20 mb-6">
-            <Send className="w-4 h-4 text-purple-400" />
-            <span className="text-sm font-medium text-purple-300">Let's Connect</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 mb-6 shadow-xl">
+            <Briefcase className="w-3.5 h-3.5 text-violet-400" />
+            <span className="text-xs font-bold text-violet-300 uppercase tracking-[0.2em]">Open for New Roles</span>
           </div>
-          <h2 className="text-5xl md:text-6xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
-              Get in Touch
+          <h2 className="text-5xl md:text-6xl font-bold mb-6">
+            <span className="bg-gradient-to-r from-white via-violet-200 to-fuchsia-200 bg-clip-text text-transparent">
+              Hire Me for Your Team
             </span>
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Ready to architect the next generation of AI systems. Whether you're looking to hire a dedicated AI/Full-Stack Engineer or want to collaborate on a high-impact project, I'm ready to bring my expertise to your team.
+          <p className="text-slate-400 text-lg max-w-xl mx-auto leading-relaxed">
+            I'm looking for opportunities to contribute to high-impact AI projects and modern web ecosystems. Let’s discuss how I can add value to your organization.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {/* Contact Info Cards */}
-          <div className="lg:col-span-1 space-y-6 opacity-0 animate-fadeIn" style={{ animationDelay: '0.2s' }}>
-            <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-8">
-              <h3 className="text-xl font-bold text-white mb-6">Contact Information</h3>
-              <div className="space-y-4">
-                {contactInfo.map((info, index) => (
-                  <a
-                    key={index}
-                    href={info.href}
-                    className="flex items-start gap-4 p-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group"
-                  >
-                    <div className="p-2 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 rounded-lg group-hover:scale-110 transition-transform">
-                      <info.icon className="w-5 h-5 text-purple-400" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-400 mb-1">{info.icon === Mail ? 'Email' : info.icon === Phone ? 'Phone' : 'Location'}</p>
-                      <p className="text-white font-medium text-sm">{info.text}</p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-8">
-              <h3 className="text-xl font-bold text-white mb-6">Follow Me</h3>
-              <div className="flex gap-4">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`p-4 bg-slate-800/50 rounded-xl ${social.color} transition-all duration-300 hover:scale-110 group flex-1 flex items-center justify-center`}
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-6 h-6 text-slate-400 group-hover:text-white transition-colors" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Download Resume */}
-            <button
-              onClick={handleDownloadResume}
-              className="w-full bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/50 flex items-center justify-center gap-3 group"
-            >
-              <Download className="w-5 h-5 group-hover:animate-bounce" />
-              Download Resume
-            </button>
-          </div>
-
-          {/* Contact Form */}
-          <div className="lg:col-span-2 opacity-0 animate-fadeIn" style={{ animationDelay: '0.4s' }}>
-            <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-8 space-y-6 relative overflow-hidden">
-              {/* Success overlay */}
-              {isSubmitted && (
-                <div className="absolute inset-0 bg-slate-900/95 backdrop-blur-sm z-20 flex items-center justify-center rounded-2xl animate-fadeIn">
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-scaleIn">
-                      <CheckCircle className="w-10 h-10 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                    <p className="text-slate-400">I'll get back to you soon.</p>
+        {/* Contact Form */}
+        <div className="opacity-0 animate-fadeIn" style={{ animationDelay: '0.3s' }}>
+          <form 
+            onSubmit={handleSubmit}
+            className="bg-slate-900/40 backdrop-blur-xl border border-slate-800/50 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden"
+          >
+            {/* Success Overlay */}
+            {status === "success" && (
+              <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md z-20 flex items-center justify-center animate-fadeIn">
+                <div className="text-center p-8">
+                  <div className="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald-500/50 animate-scaleIn">
+                    <CheckCircle className="w-10 h-10 text-emerald-400" />
                   </div>
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium text-slate-300 block">
-                    Your Name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    placeholder="John Doe"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-slate-300 block">
-                    Your Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="john@example.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
-                  />
+                  <h3 className="text-3xl font-bold text-white mb-2">Inquiry Received</h3>
+                  <p className="text-slate-400">Thanks! I will review your message and reply via email shortly.</p>
+                  <button onClick={() => setStatus("")} className="mt-6 text-violet-400 text-sm font-bold hover:text-violet-300 transition-colors uppercase tracking-widest">Send another</button>
                 </div>
               </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-medium text-slate-300 block">
-                  Your Message
-                </label>
-                <textarea
-                  id="message"
-                  placeholder="Tell me about your project or how we can collaborate..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all min-h-[200px] resize-none"
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+              <div className="space-y-3">
+                <label className="text-sm font-bold text-slate-300 ml-1 uppercase tracking-wider">Full Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Enter your name"
+                  className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-violet-500/50 focus:ring-4 focus:ring-violet-500/10 transition-all duration-300 placeholder:text-slate-600"
                 />
               </div>
-
-              <button
-                onClick={handleSubmit}
-                disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 disabled:from-slate-600 disabled:to-slate-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/50 flex items-center justify-center gap-3 group disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    Send Message
-                  </>
-                )}
-              </button>
+              <div className="space-y-3">
+                <label className="text-sm font-bold text-slate-300 ml-1 uppercase tracking-wider">Work Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="name@company.com"
+                  className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-violet-500/50 focus:ring-4 focus:ring-violet-500/10 transition-all duration-300 placeholder:text-slate-600"
+                />
+              </div>
             </div>
+            
+            <div className="space-y-3 mb-10">
+              <label className="text-sm font-bold text-slate-300 ml-1 uppercase tracking-wider">Role Details / Project Message</label>
+              <textarea
+                name="message"
+                required
+                placeholder="Tell me about the role or project you're hiring for..."
+                className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-violet-500/50 focus:ring-4 focus:ring-violet-500/10 transition-all duration-300 min-h-[180px] resize-none placeholder:text-slate-600"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 disabled:grayscale text-white font-bold py-5 px-8 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(139,92,246,0.3)] flex items-center justify-center gap-3 group"
+            >
+              {status === "sending" ? (
+                <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin"></div>
+              ) : (
+                <>
+                  <span className="text-lg">Submit </span>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+                </>
+              )}
+            </button>
+            
+            {status === "error" && (
+              <p className="text-red-400 text-center mt-4 text-sm font-medium animate-fadeIn">
+                Something went wrong. Please try again or reach out on LinkedIn.
+              </p>
+            )}
+          </form>
+        </div>
+
+        {/* Social presence */}
+        <div className="mt-16 text-center opacity-0 animate-fadeIn" style={{ animationDelay: '0.5s' }}>
+          <p className="text-slate-500 text-sm font-bold uppercase tracking-[0.2em] mb-8">Professional Networks</p>
+          <div className="flex justify-center gap-6">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`p-4 bg-gradient-to-br ${social.color} rounded-2xl transition-all duration-300 hover:scale-125 hover:-translate-y-2 flex items-center justify-center group shadow-xl`}
+                aria-label={social.label}
+              >
+                <social.icon className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
+              </a>
+            ))}
           </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-20 pt-8 border-t border-slate-800 opacity-0 animate-fadeIn" style={{ animationDelay: '0.6s' }}>
-          <p className="text-center text-slate-500 text-sm">
-            © {new Date().getFullYear()} Omar Shaikh. Built with passion for AI & innovation. 🚀
-          </p>
+        <div className="mt-24 pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 opacity-0 animate-fadeIn" style={{ animationDelay: '0.7s' }}>
+          <p className="text-slate-500 text-sm font-medium tracking-wide text-center">
+              © {new Date().getFullYear()} <span className="text-slate-300">Omar Shaikh • Engineering with Purpose</span>
+            </p>
         </div>
       </div>
 
       <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes scaleIn {
-          from { transform: scale(0); }
-          to { transform: scale(1); }
-        }
-
-        .animate-fadeIn {
-          animation: fadeIn 0.8s ease-out forwards;
-        }
-
-        .animate-scaleIn {
-          animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-
-        .animate-spin {
-          animation: spin 1s linear infinite;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .animate-fadeIn { animation: fadeIn 0.8s ease-out forwards; }
+        .animate-scaleIn { animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .animate-spin { animation: spin 0.8s linear infinite; }
       `}</style>
     </section>
   );

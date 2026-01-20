@@ -1,4 +1,4 @@
-import { Activity, Code2, ExternalLink, FileText, Github, Sparkles, Stethoscope } from 'lucide-react';
+import { Activity, Code2, ExternalLink, Github, Sparkles, Stethoscope } from 'lucide-react';
 import { useState } from 'react';
 
 const projects = [
@@ -18,7 +18,6 @@ const projects = [
     links: {
       github: "https://github.com/OS264/Intelligent_Healthcare_System",
       demo: "https://github.com/OS264/Intelligent_Healthcare_System/tree/main/Demo_Video",
-      docs: "PASTE_HEALTHCARE_AI_DOCS_LINK_HERE",
     },
   },
   {
@@ -36,8 +35,7 @@ const projects = [
     ],
     links: {
       github: "https://github.com/OS264/neuro-diagnostics-app",
-      demo: "neuro-diagnostics-app.vercel.app",
-      docs: "PASTE_DISEASE_PREDICTION_DOCS_LINK_HERE",
+      demo: "https://neuro-diagnostics-app.vercel.app/",
     },
   },
 ];
@@ -136,13 +134,13 @@ const Projects = () => {
                   </ul>
                 </div>
 
-                {/* Action Buttons */}
+                {/* Action Buttons - Simplified to GitHub and Live Demo */}
                 <div className="flex flex-wrap gap-3 pt-6 border-t border-slate-800">
                   <a
                     href={project.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2.5 bg-slate-800/50 hover:bg-slate-700 border border-slate-700 hover:border-slate-600 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition-all duration-300 group/btn"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-800/50 hover:bg-slate-700 border border-slate-700 hover:border-slate-600 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition-all duration-300 group/btn"
                   >
                     <Github className="w-4 h-4 group-hover/btn:rotate-12 transition-transform" />
                     GitHub
@@ -151,19 +149,10 @@ const Projects = () => {
                     href={project.links.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r ${project.color} hover:opacity-90 rounded-lg text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg group/btn`}
+                    className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r ${project.color} hover:opacity-90 rounded-lg text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg group/btn`}
                   >
                     <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                     Live Demo
-                  </a>
-                  <a
-                    href={project.links.docs}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2.5 bg-transparent hover:bg-slate-800/50 border border-transparent hover:border-slate-700 rounded-lg text-sm font-medium text-slate-400 hover:text-violet-400 transition-all duration-300 group/btn"
-                  >
-                    <FileText className="w-4 h-4 group-hover/btn:scale-110 transition-transform" />
-                    Documentation
                   </a>
                 </div>
               </div>
