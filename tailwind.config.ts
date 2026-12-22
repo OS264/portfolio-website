@@ -14,20 +14,32 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
+        sans: ["Instrument Sans", "system-ui", "sans-serif"],
+        display: ["Newsreader", "Georgia", "serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       colors: {
-        canvas: "#0B0B0E",
-        bone: "#E9E6E0",
-        muted: "#8F8A82",
-        vermillion: "#E0532F",
-        border: "#2A2A2F",
+        // Warm dark ramp: a paper-and-ink reading room at night
+        deep: "#12110f",
+        canvas: "#161513",
+        surface: "#1c1a18",
+        raised: "#262421",
+        bone: "#efe9de",
+        sub: "#aaa398",
+        muted: "#8a847a",
+        // The one accent. `vermillion` for marks and fills, `ember` for accent text (AA on canvas)
+        vermillion: "#e0532f",
+        ember: "#f07a57",
+        border: "rgb(239 233 222 / 0.08)",
+        line: "rgb(239 233 222 / <alpha-value>)",
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: "16px",
+        md: "10px",
+        sm: "6px",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       keyframes: {
         "accordion-down": {
