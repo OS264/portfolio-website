@@ -1,8 +1,6 @@
-"use client";
-
-import { Reveal } from "@/components/ui/Reveal";
-import { Copy, Check, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
-import { useState } from "react";
+import { Reveal, SectionHeading } from "@/components/ui/Reveal";
+import { ArrowUpRight, Check, Copy, Github, Linkedin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const EMAIL = "shaikhomar264@gmail.com";
 
@@ -13,77 +11,91 @@ const socialLinks = [
 
 export default function Contact({ id }: { id?: string }) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(EMAIL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
   };
 
   return (
-    <section id={id} className="section">
-      <div className="section-inner">
-        <div className="section-head">
-          <div className="eyebrow">Open for new roles</div>
+    <section id={id} className="section pb-32 md:pb-40">
+      <div className="container-page section-grid">
+        <SectionHeading title="Contact" />
+
+        <div className="min-w-0">
           <Reveal>
-            <h1 className="h1 font-display text-balance">
-              Let&rsquo;s work together
-            </h1>
-          </Reveal>
-          <Reveal>
-            <p className="lead">
-              Agentic AI Engineer · CSE @ MIT ADT University. Email is the fastest way to reach me.
+            <p className="flex items-center gap-3 font-mono text-xs text-sub">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="live-ring absolute inset-0 rounded-full bg-vermillion" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-vermillion" />
+              </span>
+              Open to new roles
+            </p>
+            <p className="mt-6 max-w-[34rem] text-lg leading-[1.6] text-sub">
+              Agentic AI engineer, CSE at MIT ADT University. Email is the fastest way to reach me.
             </p>
           </Reveal>
-        </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-          <Reveal>
+          <Reveal delay={100}>
             <a
               href={`mailto:${EMAIL}`}
-              target="_self"
-              className="btn btn-vermillion flex-wrap max-w-[240px] text-center sm:text-left"
+              className="group mt-10 inline-block max-w-full font-display text-[28px] font-normal leading-[1.2] tracking-[-0.01em] text-bone sm:text-[40px] md:text-[48px] md:tracking-[-0.02em]"
             >
-              <Mail className="w-4 h-4 shrink-0" />
-              <span className="break-words">{EMAIL}</span>
+              <span className="break-all sm:break-normal">{EMAIL}</span>
+              <span
+                aria-hidden
+                className="mt-2 block h-px origin-left scale-x-[0.25] bg-vermillion transition-transform duration-500 ease-out group-hover:scale-x-100"
+              />
             </a>
           </Reveal>
-          <Reveal>
-            <button
-              onClick={handleCopy}
-              className="btn"
-              aria-label="Copy email address"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-4 h-4 shrink-0" /> Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 shrink-0" /> Copy
-                </>
-              )}
-            </button>
-          </Reveal>
-        </div>
 
-        <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-8">
-          <p className="text-xs font-semibold text-muted tracking-wider uppercase">
-            Professional networks
-          </p>
-          <div className="flex items-center gap-6 flex-wrap">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link text-sm break-words"
-              >
-                <social.icon className="w-4 h-4 shrink-0" /> {social.label}
-              </a>
-            ))}
-          </div>
+          <Reveal delay={180}>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <button type="button" onClick={handleCopy} className="btn-secondary min-w-[140px]" aria-live="polite">
+                <span className="relative grid h-4 w-4 place-items-center">
+                  <Copy
+                    className={`absolute h-4 w-4 transition-[opacity,transform] duration-200 ease-out ${
+                      copied ? "scale-75 opacity-0" : "opacity-100"
+                    }`}
+                    strokeWidth={1.5}
+                  />
+                  <Check
+                    className={`absolute h-4 w-4 text-ember transition-[opacity,transform] duration-200 ease-out ${
+                      copied ? "opacity-100" : "scale-75 opacity-0"
+                    }`}
+                    strokeWidth={1.75}
+                  />
+                </span>
+                {copied ? "Copied" : "Copy email"}
+              </button>
+
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/l link"
+                >
+                  <social.icon className="h-4 w-4" strokeWidth={1.5} />
+                  {social.label}
+                  <ArrowUpRight
+                    className="h-4 w-4 text-muted transition-transform duration-150 ease-out group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5"
+                    strokeWidth={1.5}
+                  />
+                </a>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
