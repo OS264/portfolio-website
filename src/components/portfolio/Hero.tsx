@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import HealthPreview from "./HealthPreview";
 
-const HEADLINE = "I build AI systems for healthcare, from diagnosis models to full-stack apps";
+const HEADLINE = "Building intelligent AI systems and the real-world apps they power";
 
 export default function Hero({ id }: { id?: string }) {
   const words = HEADLINE.split(" ");
@@ -32,8 +32,8 @@ export default function Hero({ id }: { id?: string }) {
             className="fade-rise mt-6 max-w-[36rem] text-lg leading-[1.6] text-sub text-pretty"
             style={{ animationDelay: "700ms" }}
           >
-            CSE at MIT ADT University. Two healthcare projects, two published papers and a third under review, built
-            with Python, React and large language models.
+            CSE at MIT ADT University. Agentic AI, machine learning and full-stack software, built with Python, React
+            and large language models, plus two published papers and a third under review.
           </p>
 
           <div className="fade-rise mt-10 flex flex-wrap items-center gap-6" style={{ animationDelay: "820ms" }}>
