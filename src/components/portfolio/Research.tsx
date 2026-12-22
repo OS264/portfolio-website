@@ -1,111 +1,103 @@
-import { Reveal } from "@/components/ui/Reveal";
-import { Award, BookOpen, Calendar, ExternalLink, FileText } from "lucide-react";
+import { Reveal, SectionHeading } from "@/components/ui/Reveal";
+import { ArrowUpRight } from "lucide-react";
 
 const publications = [
   {
     title: "Enhancing the Accuracy and Prediction of Disease using Ensemble Learning Method",
     abstract:
-      "Uses Naïve Bayes, Decision Tree, and Random Forest for disease prediction. Analyzes patient data through preprocessing, feature selection, and model training; evaluated using accuracy, precision, recall, and F1-score to support early diagnosis.",
-    journal: "International Journal of Novel Research and Development (IJNRD)",
+      "Uses Naïve Bayes, Decision Tree and Random Forest for disease prediction. Patient data goes through preprocessing, feature selection and model training, and the models are evaluated on accuracy, precision, recall and F1-score to support early diagnosis.",
+    journal: "International Journal of Novel Research and Development",
+    short: "IJNRD",
     year: "2025",
     doi: "https://ijnrd.org/papers/IJNRD2504485.pdf",
-    tags: ["AI/ML", "Healthcare", "NumPy", "Pandas", "Scikit-Learn", "Supervised Learning", "Diagnosis"],
+    tags: ["AI/ML", "Healthcare", "NumPy", "Pandas", "Scikit-Learn", "Supervised learning", "Diagnosis"],
     status: "Published",
   },
   {
     title: "Review on Solar-Powered IoT Enabled EV Charging Station",
     abstract:
-      "Solar-powered EV charging station using IoT and Arduino to monitor and store energy. LDR sensors track sunlight, energy is stored in batteries, and data is sent to the cloud.",
-    journal: "International Journal of Advanced Research in Science, Communication and Technology (IJARSCT)",
+      "A solar-powered EV charging station that uses IoT and Arduino to monitor and store energy. LDR sensors track sunlight, batteries store the energy and readings are sent to the cloud.",
+    journal: "International Journal of Advanced Research in Science, Communication and Technology",
+    short: "IJARSCT",
     year: "2023",
     doi: "https://www.ijarsct.co.in/Paper8656.pdf",
-    tags: ["Internet of Things", "Arduino UNO R3", "Data Collection", "Sensors", "DC-DC converter"],
+    tags: ["Internet of Things", "Arduino UNO R3", "Data collection", "Sensors", "DC-DC converter"],
     status: "Published",
   },
   {
     title: "Design and Development of an Intelligent Healthcare System for Patient-Centered Services",
     abstract:
-      "Explores how AI can improve healthcare delivery beyond diagnosis, providing comprehensive patient support through intelligent applications.",
-    journal: "International Journal For Multidisciplinary Research (IJFMR)",
+      "Explores how AI can improve healthcare delivery beyond diagnosis, giving patients broader support through intelligent applications.",
+    journal: "International Journal For Multidisciplinary Research",
+    short: "IJFMR",
     year: "2026",
     doi: "#",
-    tags: ["AI/ML", "Healthcare Application", "Llama 3.3 70B", "Llama 4 Scout", "Telemedicine"],
-    status: "Under Review",
+    tags: ["AI/ML", "Healthcare application", "Llama 3.3 70B", "Llama 4 Scout", "Telemedicine"],
+    status: "Under review",
   },
 ];
+
+const publishedCount = publications.filter((p) => p.status === "Published").length;
 
 export default function Research({ id }: { id?: string }) {
   return (
     <section id={id} className="section">
-      <div className="section-inner">
-        <div className="section-head">
-          <div className="eyebrow">Academic contributions</div>
-          <Reveal>
-            <h2 className="h2 font-display">Research & publications</h2>
-          </Reveal>
-        </div>
+      <div className="container-page section-grid">
+        <SectionHeading
+          title="Research"
+          meta={`${publishedCount} published · ${publications.length - publishedCount} under review`}
+        />
 
-        <div className="space-y-8">
-          {publications.map((pub, index) => (
-            <div key={index} className="card">
-              <Reveal>
-                <div className="flex flex-col md:flex-row gap-6 items-start">
-                  <div className="clay shrink-0 p-2.5 text-vermillion">
-                    <FileText className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-lg font-bold leading-snug mb-2 break-words">
-                      {pub.title}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-muted mb-3">
-                      <span className="flex items-center gap-1">
-                        <BookOpen className="w-3 h-3 shrink-0" />
-                        {pub.journal}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3 shrink-0" />
-                        {pub.year}
-                      </span>
-                      <span
-                        className={`clay-inset px-2.5 py-0.5 text-[10px] font-semibold ${
-                          pub.status === "Published"
-                            ? "text-emerald-400"
-                            : "text-amber-400"
-                        }`}
-                      >
-                        <Award className="w-2.5 h-2.5 shrink-0" />
-                        {pub.status}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted leading-relaxed mb-4 break-words">
-                      {pub.abstract}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {pub.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="clay-inset px-2.5 py-0.5 text-xs text-muted break-words"
-                        >
-                          {tag}
+        <ol className="divide-y divide-line/[0.08] border-y border-line/[0.08]">
+          {publications.map((pub, i) => {
+            const published = pub.status === "Published";
+            return (
+              <li key={pub.title}>
+                <Reveal delay={i * 80}>
+                  <article className="group relative grid gap-4 py-8 sm:grid-cols-[48px_1fr] md:py-10">
+                    <span
+                      aria-hidden
+                      className="absolute -left-4 top-8 hidden h-[calc(100%-64px)] w-px origin-top scale-y-0 bg-vermillion transition-transform duration-500 ease-out group-hover:scale-y-100 md:top-10 md:block md:h-[calc(100%-80px)]"
+                    />
+                    <span className="ref pt-1">[{i + 1}]</span>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
+                        <span className="tabular-nums text-sub">{pub.year}</span>
+                        <span title={pub.journal}>{pub.short}</span>
+                        <span className="flex items-center gap-2">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${published ? "bg-vermillion" : "border border-line/30"}`}
+                          />
+                          <span className={published ? "text-sub" : "text-muted"}>{pub.status}</span>
                         </span>
-                      ))}
+                      </div>
+                      <h3 className="mt-3 max-w-[40ch] font-display text-[22px] font-normal leading-[1.3] text-bone text-balance md:text-2xl">
+                        {pub.title}
+                      </h3>
+                      <p className="mt-1 text-[13px] text-muted">{pub.journal}</p>
+                      <p className="mt-4 max-w-[62ch] text-[15px] leading-[1.65] text-sub text-pretty">{pub.abstract}</p>
+                      <p className="mt-4 font-mono text-xs leading-5 text-muted">{pub.tags.join(" · ")}</p>
+                      {pub.doi !== "#" && (
+                        <a
+                          href={pub.doi}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/l link mt-6"
+                        >
+                          Read paper
+                          <ArrowUpRight
+                            className="h-4 w-4 transition-transform duration-150 ease-out group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5"
+                            strokeWidth={1.5}
+                          />
+                        </a>
+                      )}
                     </div>
-                    {pub.doi !== "#" && (
-                      <a
-                        href={pub.doi}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" /> Read paper
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          ))}
-        </div>
+                  </article>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
