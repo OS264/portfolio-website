@@ -1,29 +1,20 @@
-import { Reveal } from "@/components/ui/Reveal";
-import { ExternalLink } from "lucide-react";
+import { Reveal, SectionHeading } from "@/components/ui/Reveal";
 
 const skillGroups = [
   {
-    title: "Languages & logic",
-    skills: [
-      "Python (Advanced)",
-      "Java",
-      "C++",
-      "Data Structures",
-      "Algorithms",
-      "Agile Methodologies",
-      "System Design",
-    ],
+    title: "Languages and logic",
+    skills: ["Python (advanced)", "Java", "C++", "Data structures", "Algorithms", "Agile methodologies", "System design"],
   },
   {
-    title: "ML & AI",
+    title: "ML and AI",
     skills: [
       "Llama 3.3 70B",
       "Multimodal LLMs",
-      "RAG Systems",
+      "RAG systems",
       "Agentic AI",
-      "Deep Learning",
-      "Neural Networks",
-      "Computer Vision",
+      "Deep learning",
+      "Neural networks",
+      "Computer vision",
       "NLP",
       "Scikit-learn",
       "TensorFlow / PyTorch",
@@ -31,26 +22,18 @@ const skillGroups = [
   },
   {
     title: "Full-stack",
-    skills: [
-      "React.js",
-      "Flask (Python)",
-      "Tailwind CSS",
-      "RESTful APIs",
-      "JavaScript (ES6+)",
-      "HTML5 / CSS3",
-      "Responsive UI",
-    ],
+    skills: ["React.js", "Flask (Python)", "Tailwind CSS", "RESTful APIs", "JavaScript (ES6+)", "HTML5 / CSS3", "Responsive UI"],
   },
   {
-    title: "Data & infrastructure",
+    title: "Data and infrastructure",
     skills: [
-      "Pandas & NumPy",
-      "Data Cleaning",
+      "Pandas and NumPy",
+      "Data cleaning",
       "SQL / NoSQL",
-      "Feature Engineering",
+      "Feature engineering",
       "Git / GitHub",
       "Docker",
-      "Vercel / Cloud Deployment",
+      "Vercel / cloud deployment",
       "Linux / Bash",
     ],
   },
@@ -68,30 +51,30 @@ const certifications = [
 export default function Credentials({ id }: { id?: string }) {
   return (
     <section id={id} className="section">
-      <div className="section-inner">
-        <div className="section-head">
-          <div className="eyebrow">Credentials</div>
-          <Reveal>
-            <h2 className="h2 font-display">Skills & certifications</h2>
-          </Reveal>
-        </div>
+      <div className="container-page section-grid">
+        <SectionHeading
+          title="Credentials"
+          meta={`${certifications.length} certifications`}
+        />
 
-        <div className="space-y-16">
+        <div className="min-w-0 space-y-20">
           {/* Skills */}
           <div>
             <Reveal>
-              <h3 className="text-xl font-bold mb-6">Skills</h3>
+              <h3 className="text-sm font-medium text-bone">Skills</h3>
             </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-6 grid gap-x-8 gap-y-10 border-t border-line/[0.08] pt-8 sm:grid-cols-2 lg:grid-cols-4">
               {skillGroups.map((group, i) => (
-                <div key={group.title} className="card">
-                  <Reveal>
-                    <h4 className="text-sm font-bold mb-3 tracking-wide">{group.title}</h4>
-                    <p className="text-sm text-muted leading-relaxed break-words">
-                      {group.skills.join(" · ")}
-                    </p>
-                  </Reveal>
-                </div>
+                <Reveal key={group.title} delay={i * 60}>
+                  <h4 className="text-[13px] text-muted">{group.title}</h4>
+                  <ul className="mt-4 space-y-2">
+                    {group.skills.map((skill) => (
+                      <li key={skill} className="text-sm leading-5 text-sub">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -99,31 +82,23 @@ export default function Credentials({ id }: { id?: string }) {
           {/* Certifications */}
           <div>
             <Reveal>
-              <h3 className="text-xl font-bold mb-6">Certifications</h3>
+              <h3 className="text-sm font-medium text-bone">Certifications</h3>
             </Reveal>
-            <div className="space-y-4">
+            <ul className="mt-6 divide-y divide-line/[0.08] border-y border-line/[0.08]">
               {certifications.map((cert, i) => (
-                <div
-                  key={i}
-                  className="card flex flex-col md:flex-row items-start justify-between gap-4"
-                >
-                  <Reveal>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-bold">{cert.title}</div>
-                      <div className="flex items-center gap-2 text-xs text-muted mt-1">
-                        <span>{cert.issuer}</span>
-                      </div>
+                <li key={cert.title}>
+                  <Reveal delay={i * 50}>
+                    <div className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_180px_48px]">
+                      <span className="text-[15px] text-bone">{cert.title}</span>
+                      <span className="order-3 col-span-2 text-[13px] text-muted sm:order-none sm:col-span-1">
+                        {cert.issuer}
+                      </span>
+                      <span className="text-right font-mono text-xs tabular-nums text-muted">{cert.year}</span>
                     </div>
-                    <a
-                      href="#"
-                      className="text-xs font-medium text-vermillion hover:text-vermillion/90 underline-offset-2"
-                    >
-                      Verify <ExternalLink className="w-3 h-3 inline shrink-0" />
-                    </a>
                   </Reveal>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>
