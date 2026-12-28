@@ -1,9 +1,9 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-line/[0.08]">
-      <div className="container-page flex flex-col gap-2 py-8 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
+    <footer className="text-base text-haze">
+      <div className="container-page flex flex-col gap-1 pb-8 pr-20 pt-4 sm:flex-row sm:gap-8 md:pr-20">
         <p>© {new Date().getFullYear()} Omar Shaikh</p>
-        <p className="font-mono text-xs">Built with Vite, React and Tailwind</p>
+        <p>Built with Vite, React and Tailwind</p>
       </div>
     </footer>
   );
