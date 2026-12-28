@@ -14,7 +14,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [indicator, setIndicator] = useState({ x: 0, w: 0, ready: false });
-  const progressRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   // Active section
@@ -34,30 +33,14 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll state and reading progress, written straight to the DOM to avoid re-renders
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? window.scrollY / max : 0;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
-      setScrolled(window.scrollY > 8);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
+    const update = () => setScrolled(window.scrollY > 8);
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
-  // Sliding underline under the active link
+  // Pill that slides behind the active link
   useEffect(() => {
     const measure = () => {
       const el = linkRefs.current[activeId];
@@ -70,15 +53,15 @@ export default function Header() {
   }, [activeId]);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView();
     setActiveId(id);
     setMenuOpen(false);
   };
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ease-out ${
-        scrolled || menuOpen ? "border-line/10 bg-canvas/90 backdrop-blur-md" : "border-transparent bg-canvas/0"
+      className={`sticky top-0 z-50 transition-colors duration-300 ease-out ${
+        scrolled || menuOpen ? "bg-void" : "bg-void/0"
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between">
@@ -88,12 +71,12 @@ export default function Header() {
             e.preventDefault();
             scrollTo("intro");
           }}
-          className="text-base font-medium text-bone"
+          className="text-lg font-bold"
         >
           Omar Shaikh
         </a>
 
-        <nav className="relative hidden items-center gap-8 md:flex" aria-label="Sections">
+        <nav className="relative isolate -mr-4 hidden items-center md:flex" aria-label="Sections">
           {sections.map(({ id, label }) => (
             <a
               key={id}
@@ -106,8 +89,8 @@ export default function Header() {
                 e.preventDefault();
                 scrollTo(id);
               }}
-              className={`py-2 text-sm transition-colors duration-150 ease-out ${
-                activeId === id ? "text-bone" : "text-sub hover:text-bone"
+              className={`rounded-lg px-4 py-1.5 text-base font-medium transition-colors duration-300 ease-out ${
+                activeId === id ? "text-void" : "hover:text-signal"
               }`}
             >
               {label}
@@ -115,7 +98,7 @@ export default function Header() {
           ))}
           <span
             aria-hidden
-            className="absolute -bottom-px left-0 h-px bg-vermillion transition-[transform,opacity] duration-500 ease-out"
+            className="absolute inset-y-0 left-0 -z-10 rounded-lg bg-frost transition-[transform,width] duration-500 ease-out"
             style={{
               width: indicator.w,
               transform: `translateX(${indicator.x}px)`,
@@ -126,12 +109,12 @@ export default function Header() {
 
         <button
           type="button"
-          className="-mr-2 grid h-9 w-9 place-items-center rounded-md text-sub transition-colors hover:text-bone md:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center rounded-full md:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((o) => !o)}
         >
-          {menuOpen ? <X className="h-[18px] w-[18px]" strokeWidth={1.5} /> : <Menu className="h-[18px] w-[18px]" strokeWidth={1.5} />}
+          {menuOpen ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
         </button>
       </div>
 
@@ -152,7 +135,7 @@ export default function Header() {
                   e.preventDefault();
                   scrollTo(id);
                 }}
-                className={`flex h-11 items-center text-[15px] ${activeId === id ? "text-bone" : "text-sub"}`}
+                className={`flex h-12 items-center text-lg font-semibold ${activeId === id ? "text-signal" : ""}`}
               >
                 {label}
               </a>
@@ -160,14 +143,6 @@ export default function Header() {
           </div>
         </nav>
       </div>
-
-      {/* Reading progress */}
-      <div
-        ref={progressRef}
-        aria-hidden
-        className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-vermillion/70"
-        style={{ transform: "scaleX(0)" }}
-      />
     </header>
   );
 }
