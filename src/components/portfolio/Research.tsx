@@ -1,103 +1,113 @@
-import { Reveal, SectionHeading } from "@/components/ui/Reveal";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { swarm } from "@/components/swarm/signals";
+import SectionTitle from "@/components/ui/SectionTitle";
 
-const publications = [
+type Publication = {
+  title: string;
+  abstract: string;
+  journal: string;
+  year: string;
+  /** Missing while the paper is under review */
+  url?: string;
+  tags: string[];
+};
+
+const publications: Publication[] = [
   {
     title: "Enhancing the Accuracy and Prediction of Disease using Ensemble Learning Method",
     abstract:
       "Uses Naïve Bayes, Decision Tree and Random Forest for disease prediction. Patient data goes through preprocessing, feature selection and model training, and the models are evaluated on accuracy, precision, recall and F1-score to support early diagnosis.",
     journal: "International Journal of Novel Research and Development",
-    short: "IJNRD",
     year: "2025",
-    doi: "https://ijnrd.org/papers/IJNRD2504485.pdf",
+    url: "https://ijnrd.org/papers/IJNRD2504485.pdf",
     tags: ["AI/ML", "Healthcare", "NumPy", "Pandas", "Scikit-Learn", "Supervised learning", "Diagnosis"],
-    status: "Published",
   },
   {
     title: "Review on Solar-Powered IoT Enabled EV Charging Station",
     abstract:
       "A solar-powered EV charging station that uses IoT and Arduino to monitor and store energy. LDR sensors track sunlight, batteries store the energy and readings are sent to the cloud.",
     journal: "International Journal of Advanced Research in Science, Communication and Technology",
-    short: "IJARSCT",
     year: "2023",
-    doi: "https://www.ijarsct.co.in/Paper8656.pdf",
+    url: "https://www.ijarsct.co.in/Paper8656.pdf",
     tags: ["Internet of Things", "Arduino UNO R3", "Data collection", "Sensors", "DC-DC converter"],
-    status: "Published",
   },
   {
     title: "Design and Development of an Intelligent Healthcare System for Patient-Centered Services",
     abstract:
       "Explores how AI can improve healthcare delivery beyond diagnosis, giving patients broader support through intelligent applications.",
     journal: "International Journal For Multidisciplinary Research",
-    short: "IJFMR",
     year: "2026",
-    doi: "#",
     tags: ["AI/ML", "Healthcare application", "Llama 3.3 70B", "Llama 4 Scout", "Telemedicine"],
-    status: "Under review",
   },
 ];
 
-const publishedCount = publications.filter((p) => p.status === "Published").length;
-
 export default function Research({ id }: { id?: string }) {
-  return (
-    <section id={id} className="section">
-      <div className="container-page section-grid">
-        <SectionHeading
-          title="Research"
-          meta={`${publishedCount} published · ${publications.length - publishedCount} under review`}
-        />
+  const [open, setOpen] = useState<number | null>(0);
 
-        <ol className="divide-y divide-line/[0.08] border-y border-line/[0.08]">
+  // The matching sheet in the swarm steps forward
+  useEffect(() => {
+    swarm.paper = open;
+  }, [open]);
+
+  return (
+    <section id={id} className="overflow-x-clip py-24 md:py-40">
+      <div className="container-page">
+        <SectionTitle>Research</SectionTitle>
+
+        <ul className="mt-12 space-y-3 md:mt-20 lg:max-w-[760px]">
           {publications.map((pub, i) => {
-            const published = pub.status === "Published";
+            const isOpen = open === i;
             return (
-              <li key={pub.title}>
-                <Reveal delay={i * 80}>
-                  <article className="group relative grid gap-4 py-8 sm:grid-cols-[48px_1fr] md:py-10">
-                    <span
+              <li
+                key={pub.title}
+                className={`rounded-2xl transition-colors duration-500 ease-out ${isOpen ? "bg-panel" : "bg-panel/60 hover:bg-panel"}`}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`paper-${i}`}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="grid w-full grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2 rounded-2xl p-6 text-left md:grid-cols-[7rem_1fr_auto] md:p-7"
+                  >
+                    <span className="leading-6 text-haze md:pt-1">
+                      {pub.url ? pub.year : `${pub.year}, under review`}
+                    </span>
+                    <span className="col-span-2 row-start-2 max-w-[38ch] text-balance text-xl font-semibold leading-snug md:col-span-1 md:row-start-auto md:text-2xl">
+                      {pub.title}
+                    </span>
+                    <Plus
                       aria-hidden
-                      className="absolute -left-4 top-8 hidden h-[calc(100%-64px)] w-px origin-top scale-y-0 bg-vermillion transition-transform duration-500 ease-out group-hover:scale-y-100 md:top-10 md:block md:h-[calc(100%-80px)]"
+                      className={`h-7 w-7 transition-transform duration-500 ease-out ${isOpen ? "rotate-[135deg]" : ""}`}
                     />
-                    <span className="ref pt-1">[{i + 1}]</span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
-                        <span className="tabular-nums text-sub">{pub.year}</span>
-                        <span title={pub.journal}>{pub.short}</span>
-                        <span className="flex items-center gap-2">
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${published ? "bg-vermillion" : "border border-line/30"}`}
-                          />
-                          <span className={published ? "text-sub" : "text-muted"}>{pub.status}</span>
-                        </span>
-                      </div>
-                      <h3 className="mt-3 max-w-[40ch] font-display text-[22px] font-normal leading-[1.3] text-bone text-balance md:text-2xl">
-                        {pub.title}
-                      </h3>
-                      <p className="mt-1 text-[13px] text-muted">{pub.journal}</p>
-                      <p className="mt-4 max-w-[62ch] text-[15px] leading-[1.65] text-sub text-pretty">{pub.abstract}</p>
-                      <p className="mt-4 font-mono text-xs leading-5 text-muted">{pub.tags.join(" · ")}</p>
-                      {pub.doi !== "#" && (
+                  </button>
+                </h3>
+                <div id={`paper-${i}`} className="fold" data-open={isOpen}>
+                  <div>
+                    <div className="px-6 pb-7 md:pb-8 md:pl-[10.25rem] md:pr-16">
+                      <p className="max-w-[66ch] text-pretty text-lg">{pub.abstract}</p>
+                      <p className="mt-4 max-w-[66ch] text-haze">
+                        {pub.url ? "Published in" : "Submitted to"} {pub.journal}. Covers {pub.tags.join(", ")}.
+                      </p>
+                      {pub.url && (
                         <a
-                          href={pub.doi}
+                          href={pub.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/l link mt-6"
+                          aria-label={`Read paper: ${pub.title}`}
+                          className="btn mt-6"
                         >
                           Read paper
-                          <ArrowUpRight
-                            className="h-4 w-4 transition-transform duration-150 ease-out group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5"
-                            strokeWidth={1.5}
-                          />
                         </a>
                       )}
                     </div>
-                  </article>
-                </Reveal>
+                  </div>
+                </div>
               </li>
             );
           })}
-        </ol>
+        </ul>
       </div>
     </section>
   );
