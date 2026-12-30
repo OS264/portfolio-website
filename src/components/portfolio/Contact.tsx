@@ -1,8 +1,7 @@
-"use client";
-
-import { Reveal } from "@/components/ui/Reveal";
-import { Copy, Check, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, Github, Linkedin } from "lucide-react";
+import { swarm } from "@/components/swarm/signals";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 const EMAIL = "shaikhomar264@gmail.com";
 
@@ -13,77 +12,52 @@ const socialLinks = [
 
 export default function Contact({ id }: { id?: string }) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(EMAIL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      swarm.burst = 1;
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
   };
 
   return (
-    <section id={id} className="section">
-      <div className="section-inner">
-        <div className="section-head">
-          <div className="eyebrow">Open for new roles</div>
-          <Reveal>
-            <h1 className="h1 font-display text-balance">
-              Let&rsquo;s work together
-            </h1>
-          </Reveal>
-          <Reveal>
-            <p className="lead">
-              Agentic AI Engineer · CSE @ MIT ADT University. Email is the fastest way to reach me.
-            </p>
-          </Reveal>
-        </div>
+    <section id={id} className="flex min-h-[calc(100svh-120px)] flex-col justify-center overflow-x-clip py-24">
+      <div className="container-page">
+        <SectionTitle>Contact</SectionTitle>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-          <Reveal>
-            <a
-              href={`mailto:${EMAIL}`}
-              target="_self"
-              className="btn btn-vermillion flex-wrap max-w-[240px] text-center sm:text-left"
-            >
-              <Mail className="w-4 h-4 shrink-0" />
-              <span className="break-words">{EMAIL}</span>
+        <p className="mt-8 max-w-[34rem] text-xl text-haze">
+          I'm open to new roles. Email is the fastest way to reach me.
+        </p>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="mt-6 inline-block max-w-full text-[clamp(1.5rem,4.4vw,3.75rem)] font-semibold leading-tight tracking-[-0.02em] underline decoration-signal decoration-[3px] underline-offset-[0.2em] transition-colors duration-200 hover:text-signal"
+        >
+          {EMAIL}
+        </a>
+
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="btn min-w-[156px]"
+          >
+            {copied ? <Check className="h-[18px] w-[18px]" aria-hidden /> : <Copy className="h-[18px] w-[18px]" aria-hidden />}
+            <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+          </button>
+          {socialLinks.map((social) => (
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="link">
+              <social.icon className="h-[18px] w-[18px]" aria-hidden />
+              {social.label}
             </a>
-          </Reveal>
-          <Reveal>
-            <button
-              onClick={handleCopy}
-              className="btn"
-              aria-label="Copy email address"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-4 h-4 shrink-0" /> Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 shrink-0" /> Copy
-                </>
-              )}
-            </button>
-          </Reveal>
-        </div>
-
-        <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-8">
-          <p className="text-xs font-semibold text-muted tracking-wider uppercase">
-            Professional networks
-          </p>
-          <div className="flex items-center gap-6 flex-wrap">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link text-sm break-words"
-              >
-                <social.icon className="w-4 h-4 shrink-0" /> {social.label}
-              </a>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

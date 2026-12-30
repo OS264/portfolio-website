@@ -1,29 +1,21 @@
-import { Reveal } from "@/components/ui/Reveal";
-import { ExternalLink } from "lucide-react";
+import { useState } from "react";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 const skillGroups = [
   {
-    title: "Languages & logic",
-    skills: [
-      "Python (Advanced)",
-      "Java",
-      "C++",
-      "Data Structures",
-      "Algorithms",
-      "Agile Methodologies",
-      "System Design",
-    ],
+    title: "Languages and logic",
+    skills: ["Python (advanced)", "Java", "C++", "Data structures", "Algorithms", "Agile methodologies", "System design"],
   },
   {
-    title: "ML & AI",
+    title: "ML and AI",
     skills: [
       "Llama 3.3 70B",
       "Multimodal LLMs",
-      "RAG Systems",
+      "RAG systems",
       "Agentic AI",
-      "Deep Learning",
-      "Neural Networks",
-      "Computer Vision",
+      "Deep learning",
+      "Neural networks",
+      "Computer vision",
       "NLP",
       "Scikit-learn",
       "TensorFlow / PyTorch",
@@ -31,29 +23,28 @@ const skillGroups = [
   },
   {
     title: "Full-stack",
-    skills: [
-      "React.js",
-      "Flask (Python)",
-      "Tailwind CSS",
-      "RESTful APIs",
-      "JavaScript (ES6+)",
-      "HTML5 / CSS3",
-      "Responsive UI",
-    ],
+    skills: ["React.js", "Flask (Python)", "Tailwind CSS", "RESTful APIs", "JavaScript (ES6+)", "HTML5 / CSS3", "Responsive UI"],
   },
   {
-    title: "Data & infrastructure",
+    title: "Data and infrastructure",
     skills: [
-      "Pandas & NumPy",
-      "Data Cleaning",
+      "Pandas and NumPy",
+      "Data cleaning",
       "SQL / NoSQL",
-      "Feature Engineering",
+      "Feature engineering",
       "Git / GitHub",
       "Docker",
-      "Vercel / Cloud Deployment",
+      "Vercel / cloud deployment",
       "Linux / Bash",
     ],
   },
+];
+
+// Only skills named in each project's own stack or description
+const usedIn = [
+  { title: "HealthAI Assistant", skills: ["Python (advanced)", "React.js", "Llama 3.3 70B", "Multimodal LLMs"] },
+  { title: "Disease prediction", skills: ["Python (advanced)", "Scikit-learn"] },
+  { title: "Ensemble learning paper", skills: ["Pandas and NumPy", "Scikit-learn"] },
 ];
 
 const certifications = [
@@ -66,66 +57,72 @@ const certifications = [
 ];
 
 export default function Credentials({ id }: { id?: string }) {
+  const [lens, setLens] = useState<number | null>(null);
+  const lit = lens === null ? null : usedIn[lens].skills;
+
   return (
-    <section id={id} className="section">
-      <div className="section-inner">
-        <div className="section-head">
-          <div className="eyebrow">Credentials</div>
-          <Reveal>
-            <h2 className="h2 font-display">Skills & certifications</h2>
-          </Reveal>
+    <section id={id} className="overflow-x-clip py-24 md:py-40">
+      <div className="container-page">
+        <SectionTitle>Credentials</SectionTitle>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 md:mt-20">
+          <h3 className="text-3xl font-bold">Skills</h3>
+          <div role="group" aria-label="Highlight skills used in" className="flex flex-wrap items-center gap-2">
+            <span aria-hidden className="mr-1 text-haze">
+              Highlight skills used in
+            </span>
+            {usedIn.map((item, i) => (
+              <button
+                key={item.title}
+                type="button"
+                aria-pressed={lens === i}
+                onClick={() => setLens(lens === i ? null : i)}
+                className="chip"
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="space-y-16">
-          {/* Skills */}
-          <div>
-            <Reveal>
-              <h3 className="text-xl font-bold mb-6">Skills</h3>
-            </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {skillGroups.map((group, i) => (
-                <div key={group.title} className="card">
-                  <Reveal>
-                    <h4 className="text-sm font-bold mb-3 tracking-wide">{group.title}</h4>
-                    <p className="text-sm text-muted leading-relaxed break-words">
-                      {group.skills.join(" · ")}
-                    </p>
-                  </Reveal>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Certifications */}
-          <div>
-            <Reveal>
-              <h3 className="text-xl font-bold mb-6">Certifications</h3>
-            </Reveal>
-            <div className="space-y-4">
-              {certifications.map((cert, i) => (
-                <div
-                  key={i}
-                  className="card flex flex-col md:flex-row items-start justify-between gap-4"
-                >
-                  <Reveal>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-bold">{cert.title}</div>
-                      <div className="flex items-center gap-2 text-xs text-muted mt-1">
-                        <span>{cert.issuer}</span>
-                      </div>
-                    </div>
-                    <a
-                      href="#"
-                      className="text-xs font-medium text-vermillion hover:text-vermillion/90 underline-offset-2"
+        <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <h4 className="text-haze">{group.title}</h4>
+              <ul className="mt-3 space-y-2.5">
+                {group.skills.map((skill) => {
+                  const on = lit?.includes(skill);
+                  return (
+                    <li
+                      key={skill}
+                      className={`text-xl font-medium leading-snug transition-opacity duration-300 ${lit && !on ? "opacity-60" : ""}`}
                     >
-                      Verify <ExternalLink className="w-3 h-3 inline shrink-0" />
-                    </a>
-                  </Reveal>
-                </div>
-              ))}
+                      <span
+                        className="-mx-1.5 rounded bg-gradient-to-r from-signal to-signal bg-no-repeat px-1.5 py-0.5 transition-[background-size,color] duration-500 ease-out"
+                        style={{ backgroundSize: on ? "100% 100%" : "0% 100%", color: on ? "#030611" : undefined }}
+                      >
+                        {skill}
+                        {on && <span className="sr-only"> (used in {usedIn[lens!].title})</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-          </div>
+          ))}
         </div>
+
+        <h3 className="mt-20 text-3xl font-bold md:mt-28">Certifications</h3>
+        <ul className="mt-8 grid gap-x-16 gap-y-7 md:grid-cols-2">
+          {certifications.map((cert) => (
+            <li key={cert.title}>
+              <p className="text-xl font-semibold leading-snug">{cert.title}</p>
+              <p className="text-haze">
+                {cert.issuer}, {cert.year}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

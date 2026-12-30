@@ -1,32 +1,13 @@
-import { useLocation } from "react-router-dom";
-import { Reveal } from "@/components/ui/Reveal";
-
-const NotFound = () => {
-  const location = useLocation();
-
-  return (
-    <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <Reveal>
-        <h1 className="font-display text-6xl md:text-8xl font-bold mb-4 tracking-tight">
-          404
-        </h1>
-        <p className="text-bone text-lg mb-8">Not found</p>
-        <p className="text-muted text-sm mb-10 max-w-md">
-          The page at <span className="text-vermillion">{location.pathname}</span> doesn't exist.
-        </p>
-        <a
-          href="#intro"
-          className="link"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById("intro")?.scrollIntoView({ behavior: "smooth" });
-          }}
-        >
-          Back to work
-        </a>
-      </Reveal>
-    </section>
-  );
-};
+const NotFound = () => (
+  <section className="grid min-h-screen place-content-center gap-6 px-6 text-center">
+    <h1 className="display text-balance text-[clamp(4rem,12vw,9rem)]">Nothing at this address</h1>
+    <p className="text-lg text-haze">
+      There is no page at <span className="break-all font-semibold text-frost">{window.location.pathname}</span>.
+    </p>
+    <a href="/" className="btn justify-self-center">
+      Go to the home page
+    </a>
+  </section>
+);
 
 export default NotFound;
