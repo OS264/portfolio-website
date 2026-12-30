@@ -1,19 +1,19 @@
 import Hero from "@/components/portfolio/Hero";
 import Work from "@/components/portfolio/Work";
+import Tools from "@/components/portfolio/Tools";
 import Research from "@/components/portfolio/Research";
 import Credentials from "@/components/portfolio/Credentials";
 import Contact from "@/components/portfolio/Contact";
 
-const Index = () => {
-  return (
-    <>
-      <Hero id="intro" />
-      <Work id="work" />
-      <Research id="research" />
-      <Credentials id="credentials" />
-      <Contact id="contact" />
-    </>
-  );
-};
+const Index = () => (
+  <>
+    <Hero id="intro" />
+    <Work id="work" />
+    <Tools id="tools" />
+    <Research id="research" />
+    <Credentials id="credentials" />
+    <Contact id="contact" />
+  </>
+);
 
 export default Index;
