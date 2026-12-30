@@ -8,17 +8,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Sofia Sans", "system-ui", "sans-serif"],
-        display: ["Sofia Sans Extra Condensed", "Arial Narrow", "sans-serif"],
+        sans: ["Host Grotesk", "system-ui", "sans-serif"],
       },
       colors: {
-        void: "#030611",
-        panel: "#0c142b",
-        lift: "#1b274a",
-        frost: "#eaf1ff",
-        haze: "#a7b8d9",
-        signal: "#ffb454",
-        border: "rgb(167 184 217 / 0.18)",
+        fog: "#f4f3f7",
+        ink: "#17131f",
+        sub: "#5f5a6b",
+        // From the HealthCare AI interface
+        grape: "#4a26a8",
+        lilac: "#e6defa",
+        lime: "#d4f25a",
+        peach: "#ffb8a0",
+        border: "rgb(23 19 31 / 0.12)",
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.22, 1, 0.36, 1)",
