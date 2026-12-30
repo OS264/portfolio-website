@@ -1,125 +1,69 @@
 import { useState } from "react";
-import SectionTitle from "@/components/ui/SectionTitle";
-
-const skillGroups = [
-  {
-    title: "Languages and logic",
-    skills: ["Python (advanced)", "Java", "C++", "Data structures", "Algorithms", "Agile methodologies", "System design"],
-  },
-  {
-    title: "ML and AI",
-    skills: [
-      "Llama 3.3 70B",
-      "Multimodal LLMs",
-      "RAG systems",
-      "Agentic AI",
-      "Deep learning",
-      "Neural networks",
-      "Computer vision",
-      "NLP",
-      "Scikit-learn",
-      "TensorFlow / PyTorch",
-    ],
-  },
-  {
-    title: "Full-stack",
-    skills: ["React.js", "Flask (Python)", "Tailwind CSS", "RESTful APIs", "JavaScript (ES6+)", "HTML5 / CSS3", "Responsive UI"],
-  },
-  {
-    title: "Data and infrastructure",
-    skills: [
-      "Pandas and NumPy",
-      "Data cleaning",
-      "SQL / NoSQL",
-      "Feature engineering",
-      "Git / GitHub",
-      "Docker",
-      "Vercel / cloud deployment",
-      "Linux / Bash",
-    ],
-  },
-];
-
-// Only skills named in each project's own stack or description
-const usedIn = [
-  { title: "HealthAI Assistant", skills: ["Python (advanced)", "React.js", "Llama 3.3 70B", "Multimodal LLMs"] },
-  { title: "Disease prediction", skills: ["Python (advanced)", "Scikit-learn"] },
-  { title: "Ensemble learning paper", skills: ["Pandas and NumPy", "Scikit-learn"] },
-];
-
-const certifications = [
-  { title: "IBM RAG and Agentic AI", issuer: "IBM", year: "2025" },
-  { title: "AI Agent Developer", issuer: "Vanderbilt University", year: "2025" },
-  { title: "Meta Full Stack Developer", issuer: "Meta", year: "2025" },
-  { title: "Building AI Agents and Agentic Workflows", issuer: "IBM", year: "2025" },
-  { title: "Microsoft Front-End Developer", issuer: "Microsoft", year: "2025" },
-  { title: "Generative AI in Software Engineering", issuer: "Simplilearn", year: "2025" },
-];
+import ArrowLink from "@/components/ui/ArrowLink";
+import { AZURE_CERT, CERTIFICATIONS, SKILL_LENSES, SKILLS } from "@/content";
 
 export default function Credentials({ id }: { id?: string }) {
   const [lens, setLens] = useState<number | null>(null);
-  const lit = lens === null ? null : usedIn[lens].skills;
+  const lit = lens === null ? null : SKILL_LENSES[lens];
 
   return (
-    <section id={id} className="overflow-x-clip py-24 md:py-40">
-      <div className="container-page">
-        <SectionTitle>Credentials</SectionTitle>
+    <section id={id} className="section container-page">
+      <h2 className="section-title">Skills and certifications</h2>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 md:mt-20">
-          <h3 className="text-3xl font-bold">Skills</h3>
-          <div role="group" aria-label="Highlight skills used in" className="flex flex-wrap items-center gap-2">
-            <span aria-hidden className="mr-1 text-haze">
-              Highlight skills used in
-            </span>
-            {usedIn.map((item, i) => (
-              <button
-                key={item.title}
-                type="button"
-                aria-pressed={lens === i}
-                onClick={() => setLens(lens === i ? null : i)}
-                className="chip"
-              >
-                {item.title}
-              </button>
-            ))}
-          </div>
-        </div>
+      <div role="group" aria-label="Highlight the skills behind" className="mt-8 flex flex-wrap items-center gap-2 md:mt-10">
+        <span aria-hidden className="mr-2 w-full text-sub sm:w-auto">
+          Show what went into
+        </span>
+        {SKILL_LENSES.map((item, i) => (
+          <button
+            key={item.title}
+            type="button"
+            aria-pressed={lens === i}
+            onClick={() => setLens(lens === i ? null : i)}
+            className={`chip ${lens === i ? "bg-ink text-white" : "bg-fog hover:bg-lilac"}`}
+          >
+            {item.title}
+          </button>
+        ))}
+      </div>
 
-        <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {skillGroups.map((group) => (
-            <div key={group.title}>
-              <h4 className="text-haze">{group.title}</h4>
-              <ul className="mt-3 space-y-2.5">
-                {group.skills.map((skill) => {
-                  const on = lit?.includes(skill);
-                  return (
-                    <li
-                      key={skill}
-                      className={`text-xl font-medium leading-snug transition-opacity duration-300 ${lit && !on ? "opacity-60" : ""}`}
+      <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {SKILLS.map((group) => (
+          <div key={group.title}>
+            <h3 className="text-base text-sub">{group.title}</h3>
+            <ul className="mt-3 space-y-1.5">
+              {group.skills.map((skill, i) => {
+                const on = lit?.skills.includes(skill);
+                return (
+                  <li key={skill} className={`text-xl font-medium tracking-[-0.015em] transition-opacity duration-300 ${lit && !on ? "opacity-60" : ""}`}>
+                    <span
+                      className="-mx-2 inline-block rounded-lg bg-gradient-to-r from-lime to-lime bg-no-repeat px-2 py-0.5 transition-[background-size] duration-500 ease-out"
+                      style={{ backgroundSize: on ? "100% 100%" : "0% 100%", transitionDelay: on ? `${i * 25}ms` : "0ms" }}
                     >
-                      <span
-                        className="-mx-1.5 rounded bg-gradient-to-r from-signal to-signal bg-no-repeat px-1.5 py-0.5 transition-[background-size,color] duration-500 ease-out"
-                        style={{ backgroundSize: on ? "100% 100%" : "0% 100%", color: on ? "#030611" : undefined }}
-                      >
-                        {skill}
-                        {on && <span className="sr-only"> (used in {usedIn[lens!].title})</span>}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
+                      {skill}
+                      {on && <span className="sr-only"> (used in {lit?.title})</span>}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
 
-        <h3 className="mt-20 text-3xl font-bold md:mt-28">Certifications</h3>
-        <ul className="mt-8 grid gap-x-16 gap-y-7 md:grid-cols-2">
-          {certifications.map((cert) => (
+      <div className="mt-20 grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="flex flex-col items-start justify-between gap-10 rounded-[28px] bg-lime p-7 md:p-9">
+          <div>
+            <p className="text-lg">{AZURE_CERT.issuer}</p>
+            <h3 className="mt-2 text-balance text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">{AZURE_CERT.title}</h3>
+          </div>
+          <ArrowLink href={AZURE_CERT.url}>Verify certificate</ArrowLink>
+        </div>
+        <ul className="grid content-center gap-x-10 gap-y-7 rounded-[28px] bg-fog p-7 sm:grid-cols-2 md:p-9">
+          {CERTIFICATIONS.map((cert) => (
             <li key={cert.title}>
-              <p className="text-xl font-semibold leading-snug">{cert.title}</p>
-              <p className="text-haze">
-                {cert.issuer}, {cert.year}
-              </p>
+              <p className="text-lg font-semibold leading-snug tracking-[-0.015em]">{cert.title}</p>
+              <p className="text-base text-sub">{cert.issuer}, 2025</p>
             </li>
           ))}
         </ul>
